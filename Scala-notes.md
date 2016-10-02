@@ -17,9 +17,9 @@ def divide(x: Int, y: Int): Int =
 
 Number of elements determines its underlying implementations use
 
-- 0 elements -> scala.collection.immutable.EmptySet
-- 1 element -> scala.collection.immutable.Set1
-- 2 elems -> scala.collection.immutable.Set2
-- 3 elems -> scala.collection.immutable.Set3
-- 4 elems -> scala.collection.immutable.Set4
-- 5 or more -> scala.collection.immutable.HashSet
+- 0 elements -> `scala.collection.immutable.EmptySet`
+- 1 element -> `scala.collection.immutable.Set1`
+- 2 elems -> `scala.collection.immutable.Set2`
+- 3 elems -> `scala.collection.immutable.Set3`
+- 4 elems -> `scala.collection.immutable.Set4`
+- 5 or more -> `scala.collection.immutable.HashSet`
