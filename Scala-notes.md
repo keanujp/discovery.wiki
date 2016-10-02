@@ -5,7 +5,7 @@ def error(message: String): Nothing =
   throw new RuntimeException(message)
 ```
 
-Another
+then,
 
 ```scala
 def divide(x: Int, y: Int): Int =
