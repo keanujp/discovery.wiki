@@ -23,3 +23,7 @@ Number of elements determines its underlying implementations use
 - 3 elems -> `scala.collection.immutable.Set3`
 - 4 elems -> `scala.collection.immutable.Set4`
 - 5 or more -> `scala.collection.immutable.HashSet`
+
+### Infix vs Prefix
+
+Prefix use `Unary_- :`
