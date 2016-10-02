@@ -7,7 +7,7 @@ def error(message: String): Nothing =
 
 Another
 
-```
+```scala
 def divide(x: Int, y: Int): Int =
   if (y != 0) x / y
   else error("can't divide by zero")
