@@ -33,3 +33,25 @@ or shorter, with anonymous class syntax:
     def apply(x: Int) = x * x
   }
 ```
+
+#### Functions & methods
+
+A method e.g.
+
+```scala
+def f(x: Int): Boolean = ...
+```
+
+is NOT itself a function value. But if f is used in a place where a Function type is expected, it is **converted** automatically to the function value.
+
+`(x: Int) => f(x)`
+
+> Note: it is called eta-expansion
+
+or expanded:
+
+```scala
+new Function1[Int, Boolean] {
+  def apply(x: Int) = f(x)
+}
+```
