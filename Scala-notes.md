@@ -35,3 +35,5 @@ import week3.Rational
 import week3.{Rational, Hello}
 import week3._
 ```
+
+Singleton object `scala.Predef`
