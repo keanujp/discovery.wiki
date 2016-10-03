@@ -1,5 +1,7 @@
 ### Nothing type
 
+No value of type Nothing. Useful to signal abnormal termination.
+
 ```scala
 def error(message: String): Nothing = 
   throw new RuntimeException(message)
