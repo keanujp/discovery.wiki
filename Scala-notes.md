@@ -66,7 +66,7 @@ Not only for class but functions can have type parameters.
 
 then
 
-```
+```scala
 singleton[Int](1)
 singleton[Boolean](true)
 ```
