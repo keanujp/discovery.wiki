@@ -39,3 +39,21 @@ import week3._
 ```
 
 Singleton object `scala.Predef`
+
+### Diff between 'val' and 'def'
+
+The `Cons` values `head` and `tail` defines the defs in the trait, `def head: T` and `def tail: ...`.
+
+```scala
+trait List[T] {
+  def isEmpty: Boolean
+  def head: T
+  def tail: List[T]
+}
+
+class Cons[T](val head: T, val tail: List[T]) extends List[T] {
+  def isEmpty = false
+}
+```
+
+`val`s can override methods and implements abstract methods. Difference is only in when and how they are initialized. `val` is evaluated when the object is first initialized and `def` is evaluated each time it is referenced.
