@@ -57,3 +57,16 @@ class Cons[T](val head: T, val tail: List[T]) extends List[T] {
 ```
 
 `val`s can override methods and implements abstract methods. Difference is only in when and how they are initialized. `val` is evaluated when the object is first initialized and `def` is evaluated each time it is referenced.
+
+### Type parameters
+
+Not only for class but functions can have type parameters.
+
+`def singleton[T](elem: T) = new Cons[T](elem, new Nil[T])`
+
+then
+
+```
+singleton[Int](1)
+singleton[Boolean](true)
+```
