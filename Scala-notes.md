@@ -27,3 +27,11 @@ Number of elements determines its underlying implementations use
 ### Infix vs Prefix
 
 Prefix use `Unary_- :`
+
+### imports
+
+```
+import week3.Rational
+import week3.{Rational, Hello}
+import week3._
+```
