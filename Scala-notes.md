@@ -1,3 +1,28 @@
+### Same difference!
+
+I had this 
+```scala
+  def nth[T](n: Int, list: List[T]): T = {
+    def loop(i: Int, list: List[T]): T = {
+      if (list.isEmpty) throw new IndexOutOfBoundsException
+      else if (i == n) list.head
+      else loop(i + 1, list.tail)
+    }
+    loop(0, list)
+  } 
+```
+But he has this:
+```scala
+  def nth[T](n: Int, list: List[T]): T = {
+    if (list.isEmpty) throw new IndexOutOfBoundsException
+    else if (n == 0) list.head
+    else nth(n - 1, list.tail)
+  }
+```
+which is the same but simpler...
+
+> don't have to always increment!!!
+
 ### Nothing type
 
 No value of type Nothing. Useful to signal abnormal termination.
