@@ -62,7 +62,7 @@ class Cons[T](val head: T, val tail: List[T]) extends List[T] {
 
 Not only for class but functions can have type parameters.
 
-`def singleton[T](elem: T) = new Cons[T](elem, new Nil[T])`scala
+`def singleton[T](elem: T) = new Cons[T](elem, new Nil[T])`
 
 then
 
