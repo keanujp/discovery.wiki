@@ -16,3 +16,20 @@ trait Function1[A, B] {
   def apply(x: A): B
 }
 ```
+
+Example:
+
+Anonymous function `(x: Int) => x * x` is expanded to
+```scala
+{ class AnonFun extends Function1[Int, Int] {
+    def apply(x: Int) = x * x
+  }
+  new AnonFun
+}
+```
+or shorter, with anonymous class syntax:
+```scala
+  new Function1[Int, Int] {
+    def apply(x: Int) = x * x
+  }
+```
