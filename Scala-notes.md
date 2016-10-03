@@ -30,7 +30,7 @@ Prefix use `Unary_- :`
 
 ### imports
 
-```
+```scala
 import week3.Rational
 import week3.{Rational, Hello}
 import week3._
