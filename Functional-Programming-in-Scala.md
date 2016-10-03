@@ -55,3 +55,54 @@ new Function1[Int, Boolean] {
   def apply(x: Int) = f(x)
 }
 ```
+
+#### Variance
+
+> Re-watch 4.3 & 4.4
+
+Some types should be covariant whereas others should not. E.g. List is covariant and Array is not.
+
+Roughly, if a type that accepts mutations of its elements should not be covariant. But immutable types can be covariant, if some conditions on methods are met.
+
+#### Definition of variance
+
+Say C[T] is a parameterized type. And A, B are types such that A <: B. (means that A inherits from B, B is a super type)
+
+In general, there are three possible relationships between C[A] and C[B]:
+
+* C[A] <: C[B] (read, C of A is a subtype of C of B) -- C is covariant
+* C[A] >: C[B] (C or B is a subtype of C of A) -- C is contravariant
+* neither C[A] nor C[B] is a subtype of the other -- C is nonvariant
+
+In Scala you can declare the variance of a type by annotating the type parameter:
+
+* `class C[+A] { ... }` -- C is covariant
+* `class C[-A] { ... }` -- C is contravariant
+* `class C[A] { ... } -- C is nonvariant
+
+#### Typing rules for functions
+
+Generally the rule for subtyping between functions types:
+
+if A2 <: A1 and B1 <: B2 then
+
+`A1 => B1 <: A2 => B2` (read, a function A1 => B2 is a subtype of a function A2 => B2)
+
+So functions are *contravariant* in their argument type(s) and *covariant* in their result type.
+
+Revised definition of the Function1 trait:
+
+```scala
+package scala
+trait Function1[-T, +U] {
+  def apply(x: T): U
+}
+```
+
+#### Variance checks in functions
+
+* *covariant* type parameters can only appear in method results
+* *contravariant* type parameters can only appear in method parameters
+* *invariant* type parameters can appear anywhere
+
+Scala compiler performs these checks.
