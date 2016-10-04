@@ -1,3 +1,69 @@
+### Higher-order list functions
+
+#### Exercise with foldRight
+
+Write map and length using foldRight.
+
+```scala
+def mapFun[T, U](xs: List[T], f: T => U): List[U] =
+		(xs foldRight List[U]())((x, y) => f(x) :: y) // or (xs foldRight List[U]())(f(_) :: _)
+```
+
+```
+	def lengthFun[T](xs: List[T]): Int =
+		(xs foldRight 0)((_, x) => x + 1)
+```
+
+#### Filter
+
+Various operations:
+
+Organized into:
+
+* filter
+* filterNot
+* partition (returns tuple)
+
+Then to:
+
+* takeWhile
+* dropWhile
+* span (returns tuple)
+
+#### Reduction of lists
+
+ReduceLeft inserts a given binary operator between adjacent elements of a list.
+
+`List(x1, ..., xn) reduceLeft op = (...(x1 op x2) op ...) op xn`
+
+Using `reduceLeft`, can write:
+
+```scala
+def sum(xs: List[Int]) = (0 :: xs) reduceLeft ((x, y) => x + y)
+def product(xs: List[Int]) = (1 :: xs) reduceLeft ((x, y) => x * y)
+```
+
+Instead of `((x, y) => x * y)` shorten it by `(_ * _)`.
+
+```scala
+def sum(xs: List[Int]) = (0 :: xs) reduceLeft (_ + _)
+def product(xs: List[Int]) = (1 :: xs) reduceLeft (_ * _)
+```
+
+Reduceleft can only work on non-empty list. But `FoldLeft` can work on an empty list.
+However it takes an *accumulator* as an additional parameter, which is returned when foldLeft is called on an empty list.
+
+`(List(x1, ..., xn) foldLeft z)(op) = (...(z op x1) op ...) op xn`
+
+So above can be defined with foldLeft:
+
+```scala
+def sum(xs: List[Int]) = (xs foldLeft 0) (_ + _)
+def product(xs: List[Int]) = (xs foldLeft 1) (_ * _)
+```
+
+Reduce right & fold right, leans to the right.
+
 ### List
 
 Construction with cons. E.g. x :: xs
@@ -40,6 +106,34 @@ def insert(x: Int, xs: List[Int]): List[Int] = xs match {
     if (x <= y) x :: xs
     else y :: insert(x, ys)
 }
+```
+
+#### List methods
+
+Sublists and element access:
+
+```
+xs.length
+xs.last    - opp head
+xs.init    - opp tail
+xs take n
+xs drop n
+xs(n) - xs apply n, the element of xs at index n.
+```
+
+Creating new list:
+
+```
+xs ++ ys - concat two lists (also xs ::: ys)
+xs.reverse
+xs updated (n, x) - replace element at index n with x (immutable)
+```
+
+Finding elements:
+
+```
+xs indexOf x - index of the first element in xs equal to x, or -1 if x does not appear in xs
+xs contains x - same as xs indexOf x >= 0
 ```
 
 ### Same difference!

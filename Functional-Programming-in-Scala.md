@@ -108,3 +108,99 @@ trait Function1[-T, +U] {
 * *invariant* type parameters can appear anywhere
 
 Scala compiler performs these checks.
+
+## Week 5
+
+### Implicit
+
+Rules for implicit parameters.
+
+Say, a function takes an implicit parameter of type T.
+The compiler will search an implicit defintion that:
+
+* is marked implicit
+* has a type compatible with T
+* is visible at the point of the function call, or is defined in a companion object associated with T
+
+If there is a signle (most specific) definition, it will be takesn as actual argument for the implicit parameter.
+Otherwise it's an error.
+
+> From lecture 5.3 
+
+### Structural induction
+
+To prove a property P(xs) for all lists xs,
+
+* show that P(Nil) holds (base case)
+* for a list xs and some element x, show the induction step:
+  * if P(xs) holds, then P(x::xs) also holds
+
+## Week 6
+
+### Scala product example with map
+
+To compute the scalar product of two vectors:
+
+```scala
+def scalarProduct(xs: Vector[Double], ys: Vector[Double]): Double =
+  (xs zip ys).map(xy => xy._1 * xy._2).sum
+```
+
+Alternately, using pattern matching function value.
+
+```scala
+def scalarProduct(xs: Vector[Double], ys: Vector[Double]): Double =
+  (xs zip ys).map{ case (x, y) => x * y}.sum
+```
+
+Generally, the function value
+
+```scala
+{ case p1 => e1 ... case pn => en }
+```
+
+is equivalent to
+
+```scala
+x => x match { case p1 => e1 ... case pn => en }
+```
+
+### For expression example
+
+Given `case class Person(name: String, age: Int)`
+
+To obtain the names of persons over 20 years old,
+
+`for ( p <- persons if p.age > 20 ) yield p.name`
+
+Equivalent to:
+
+`persons filter (p => p.age > 20) map (p => p.name)`
+
+### Syntax of For
+
+`for ( s ) yield e`
+
+where `s` is a sequence of *generators* and *filters*, `e` is an expression whose value is returned by an iteration.
+
+Instead of `( s )`, braces `{ s }` can also be used, and then the sequence of generators and filters can be written on multiple lines without requiring semicolons.
+
+### Collection hierarchy
+
+```
+  [Iterable]
+    |           \           \
+  [Seq]       [Set]        [Map]
+    !
+    !             \                     
+    !               \        \        \ 
+  [String] [Array]  [List] [Vector] [Range]
+```
+
+### Sets vs Sequences
+
+Differences:
+
+1. Sets are unordered
+2. sets do not have duplicate elements
+3. fundamantal operation on sets is contains
