@@ -70,8 +70,8 @@ Say C[T] is a parameterized type. And A, B are types such that A <: B. (means th
 
 In general, there are three possible relationships between C[A] and C[B]:
 
-* C[A] <: C[B] (read, C of A is a subtype of C of B) -- C is covariant
-* C[A] >: C[B] (C or B is a subtype of C of A) -- C is contravariant
+* C[A] <: C\[B\] (read, C of A is a subtype of C of B) -- C is covariant
+* C[A] >: C\[B\] (C or B is a subtype of C of A) -- C is contravariant
 * neither C[A] nor C[B] is a subtype of the other -- C is nonvariant
 
 In Scala you can declare the variance of a type by annotating the type parameter:
