@@ -78,7 +78,7 @@ In Scala you can declare the variance of a type by annotating the type parameter
 
 * `class C[+A] { ... }` -- C is covariant
 * `class C[-A] { ... }` -- C is contravariant
-* `class C[A] { ... } -- C is nonvariant
+* `class C[A] { ... }` -- C is nonvariant
 
 #### Typing rules for functions
 
