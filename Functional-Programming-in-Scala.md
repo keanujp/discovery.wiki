@@ -1,3 +1,5 @@
+> Also found good summary - https://github.com/afonsograca/Functional-Programming-Principles-in-Scala
+
 ## Week 1
 
 - CBV vs CBN (call by value, call by name)
