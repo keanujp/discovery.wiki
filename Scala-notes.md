@@ -1,3 +1,33 @@
+### List
+
+Construction with cons. E.g. x :: xs
+`val nums: List[Int] = 1 :: (2 :: (3 :: Nil))`
+
+> Note: convention, Operations ending in ":" associate to the right
+
+Above is equivalent to `val nums = 1 :: 2 :: 3 :: Nil`.
+Operators ending in ":" are also different in the way they are seen as method calls of the right-hand operand.
+Therefore above is also equivalent to `Nil.::(3).::(2).::(1)`
+
+#### Operations on list
+
+* head
+* tail
+* isEmpty
+
+#### List patterns
+
+* Nil
+* p :: ps
+* List(p1, ..., pn) (a shorthand version)
+
+Example:
+* `1 :: 2 :: xs` lists of that start with 1 and then 2
+* `x :: Nil` lists of length 1
+* `List(x)` same as x :: Nil
+* `List()` empty list, same as Nil
+* `List(2 :: xs)` a list that contains as only element another list that starts with 2
+
 ### Same difference!
 
 I had this 
