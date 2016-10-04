@@ -11,9 +11,7 @@ Therefore above is also equivalent to `Nil.::(3).::(2).::(1)`
 
 #### Operations on list
 
-* head
-* tail
-* isEmpty
+* head, tail, isEmpty
 
 #### List patterns
 
@@ -27,6 +25,15 @@ Example:
 * `List(x)` same as x :: Nil
 * `List()` empty list, same as Nil
 * `List(2 :: xs)` a list that contains as only element another list that starts with 2
+
+Insertion sort:
+
+```
+def isort(xs: List[Int]): List[Int] = xs match {
+  case List() => List()
+  case y :: ys => insert(y, isort(ys))
+}
+```
 
 ### Same difference!
 
