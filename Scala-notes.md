@@ -1,3 +1,9 @@
+#### ordering class
+
+`scala.math.Ordering[T]`
+
+Given `ord: Ordering[T]` use it as `ord.lt(x, y)` etc.
+
 ### Higher-order list functions
 
 #### Exercise with foldRight
