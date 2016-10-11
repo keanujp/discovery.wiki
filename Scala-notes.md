@@ -2,7 +2,7 @@
 
 `scala.math.Ordering[T]`
 
-Given `ord: Ordering[T]` use it as `ord.lt(x, y)` etc.
+Given `ord: Ordering[T]` use it as `ord.lt(x, y)` etc. `Ordering.Int`
 
 ### Higher-order list functions
 
