@@ -69,7 +69,7 @@ Reduce right & fold right, leans to the right.
 Construction with cons. E.g. x :: xs
 `val nums: List[Int] = 1 :: (2 :: (3 :: Nil))`
 
-> Note: convention, Operations ending in ":" associate to the right
+> Note: convention, Operations ending in ":" associate to the right (**Right Associativity**)
 
 Above is equivalent to `val nums = 1 :: 2 :: 3 :: Nil`.
 Operators ending in ":" are also different in the way they are seen as method calls of the right-hand operand.
